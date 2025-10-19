@@ -1,0 +1,58 @@
+import java.util.Scanner;
+
+class FibonacciSearch {
+    public static void main(String[] args) {
+        // 1. Deklaracja tablicy i wypełnienie liczbami Fibonacciego
+        long[] fib = new long[40];
+        fib[0] = 0;
+        fib[1] = 1;
+        for (int i = 2; i < fib.length; i++) {
+            fib[i] = fib[i - 1] + fib[i - 2];
+        }
+
+        // 2. Wczytanie liczby od użytkownika
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę: ");
+        long n = scanner.nextLong();
+        scanner.close();
+
+        // 3. Wyszukiwanie binarne
+        int left = 0;
+        int right = fib.length - 1;
+        int mid = 0;
+
+        while (left <= right) {
+            mid = (left + right) / 2;
+
+            if (fib[mid] == n) {
+                System.out.println("Liczba " + n + " jest dokładnie liczbą Fibonacciego o indeksie " + mid);
+                return;
+            } else if (fib[mid] < n) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+
+        // 4. Jeśli nie znaleziono dokładnie — znajdź najbliższą
+        // Po zakończeniu pętli right < left
+        long lowerDiff = Long.MAX_VALUE;
+        long upperDiff = Long.MAX_VALUE;
+        long closestValue;
+
+        if (right >= 0) {
+            lowerDiff = Math.abs(fib[right] - n);
+        }
+        if (left < fib.length) {
+            upperDiff = Math.abs(fib[left] - n);
+        }
+
+        if (lowerDiff <= upperDiff) {
+            closestValue = fib[right];
+        } else {
+            closestValue = fib[left];
+        }
+
+        System.out.println("Najbliższa liczba Fibonacciego do " + n + " to: " + closestValue);
+    }
+}

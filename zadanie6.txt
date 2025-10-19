@@ -1,0 +1,18 @@
+import java.util.Scanner;
+
+ class LiczbyParzyste {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj tekst: ");
+        String tekst = scanner.nextLine();
+
+        // Sprawdzenie czy pierwszy i ostatni znak są takie same
+        if (tekst.length() > 0 && tekst.charAt(0) == tekst.charAt(tekst.length() - 1)) {
+            System.out.println("Pierwszy i ostatni znak są takie same!");
+        } else {
+            System.out.println("Pierwszy i ostatni znak są różne.");
+        }
+
+        scanner.close();
+    }
+}
