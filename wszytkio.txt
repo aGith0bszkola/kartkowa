@@ -1,0 +1,243 @@
+🔹 Deklaracja tablicy:
+int[] liczby = new int[10];
+
+
+
+🔹 Wypełnianie tablicy w pętli:
+for (int i = 0; i < liczby.length; i++) {
+    liczby[i] = i * 2; // przykładowa operacja
+}
+
+Wypisanie tablicy:
+for (int x : liczby) {
+    System.out.print(x + " ");
+
+import java.util.Scanner;
+
+Scanner scanner = new Scanner(System.in);
+}
+
+
+ZADANIE 1 — Pierwiastki indeksów
+double[] tab = new double[10];
+
+for (int i = 0; i < tab.length; i++) {
+    tab[i] = Math.sqrt(i); // pierwiastek z indeksu
+}
+
+System.out.println("Pierwiastki indeksów:");
+for (double x : tab) System.out.print(x + " ");
+
+🌀 ZADANIE 2 — Ciąg Fibonacciego + wyszukiwanie binarne
+long[] fib = new long[40];
+fib[0] = 0;
+fib[1] = 1;
+
+for (int i = 2; i < fib.length; i++) {
+    fib[i] = fib[i-1] + fib[i-2];
+}
+
+Scanner sc = new Scanner(System.in);
+System.out.print("Podaj liczbę: ");
+long n = sc.nextLong();
+sc.close();
+
+// Wyszukiwanie binarne
+int left = 0, right = fib.length - 1;
+while (left <= right) {
+    int mid = (left + right) / 2;
+    if (fib[mid] == n) {
+        System.out.println("Dokładna liczba Fibonacciego: " + fib[mid]);
+        return;
+    } else if (fib[mid] < n) left = mid + 1;
+    else right = mid - 1;
+}
+
+// Szukanie najbliższej
+long lower = (right >= 0) ? fib[right] : Long.MIN_VALUE;
+long upper = (left < fib.length) ? fib[left] : Long.MAX_VALUE;
+
+if (Math.abs(n - lower) <= Math.abs(n - upper))
+    System.out.println("Najbliższa liczba Fibonacciego to: " + lower);
+else
+    System.out.println("Najbliższa liczba Fibonacciego to: " + upper);
+
+🎲 ZADANIE 3 — Liczby losowe, parzyste, nieparzyste
+import java.util.*;
+
+int[] tab = new int[100];
+Random rand = new Random();
+
+for (int i = 0; i < tab.length; i++)
+    tab[i] = rand.nextInt(100) + 1; // 1–100
+
+List<Integer> parzyste = new ArrayList<>();
+List<Integer> nieparzyste = new ArrayList<>();
+
+for (int x : tab) {
+    if (x % 2 == 0) parzyste.add(x);
+    else nieparzyste.add(x);
+}
+
+Set<Integer> unikalne = new HashSet<>();
+for (int x : tab) unikalne.add(x);
+
+System.out.println("Parzyste: " + parzyste);
+System.out.println("Nieparzyste: " + nieparzyste);
+System.out.println("Unikalnych liczb: " + unikalne.size());
+
+ZADANIE 4 — Sortowanie, mediana, dominanta, średnia
+Arrays.sort(tab);
+
+// Średnia
+double suma = 0;
+for (int x : tab) suma += x;
+double srednia = suma / tab.length;
+
+// Mediana
+double mediana;
+if (tab.length % 2 == 0)
+    mediana = (tab[tab.length/2 - 1] + tab[tab.length/2]) / 2.0;
+else
+    mediana = tab[tab.length/2];
+
+// Dominanta (najczęstsza wartość)
+Map<Integer, Integer> freq = new HashMap<>();
+for (int x : tab) freq.put(x, freq.getOrDefault(x, 0) + 1);
+
+int dominanta = tab[0], max = 0;
+for (var e : freq.entrySet()) {
+    if (e.getValue() > max) {
+        max = e.getValue();
+        dominanta = e.getKey();
+    }
+}
+
+System.out.println("Średnia: " + srednia);
+System.out.println("Mediana: " + mediana);
+System.out.println("Dominanta: " + dominanta);
+
+ZADANIE 5 — Sito Eratostenesa
+int N = 1000;
+boolean[] pierwsze = new boolean[N];
+Arrays.fill(pierwsze, true);
+pierwsze[0] = false;
+pierwsze[1] = false;
+
+for (int i = 2; i * i < N; i++) {
+    if (pierwsze[i]) {
+        for (int j = i * i; j < N; j += i)
+            pierwsze[j] = false;
+    }
+}
+
+Scanner sc = new Scanner(System.in);
+System.out.print("Podaj x: "); int x = sc.nextInt();
+System.out.print("Podaj y: "); int y = sc.nextInt();
+
+System.out.println("Liczby pierwsze od " + x + " do " + y + ":");
+for (int i = x; i <= y; i++)
+    if (pierwsze[i]) System.out.print(i + " ");
+
+Dwucyfrowe liczby parzyste
+for (int i = 10; i < 100; i++)
+    if (i % 2 == 0)
+        System.out.print(i + " ");
+
+Palindrom (czytany tak samo od przodu i tyłu)
+Scanner sc = new Scanner(System.in);
+System.out.print("Podaj słowo: ");
+String s = sc.nextLine().toLowerCase();
+String odwrotne = "";
+
+for (int i = s.length() - 1; i >= 0; i--)
+    odwrotne += s.charAt(i);
+
+if (s.equals(odwrotne))
+    System.out.println("Palindrom");
+else
+    System.out.println("Nie palindrom");
+
+Najbliższa liczba palindromiczna
+int n = 1015;
+int dol = n - 1, gora = n + 1;
+
+while (true) {
+    if (czyPalindrom(dol)) { System.out.println(dol); break; }
+    if (czyPalindrom(gora)) { System.out.println(gora); break; }
+    dol--; gora++;
+}
+
+public static boolean czyPalindrom(int x) {
+    String s = String.valueOf(x);
+    String odw = "";
+    for (int i = s.length()-1; i >= 0; i--)
+        odw += s.charAt(i);
+    return s.equals(odw);
+}
+
+Szyfr Cezara (klucz 3)
+Scanner sc = new Scanner(System.in);
+System.out.print("Podaj tekst: ");
+String t = sc.nextLine();
+String wynik = "";
+
+for (int i = 0; i < t.length(); i++) {
+    char c = t.charAt(i);
+    if (Character.isLetter(c)) {
+        char base = Character.isUpperCase(c) ? 'A' : 'a';
+        c = (char)((c - base + 3) % 26 + base);
+    }
+    wynik += c;
+}
+System.out.println("Zaszyfrowane: " + wynik);
+
+Anagramy
+String s1 = "mata", s2 = "tama";
+char[] a = s1.toCharArray();
+char[] b = s2.toCharArray();
+Arrays.sort(a);
+Arrays.sort(b);
+System.out.println(Arrays.equals(a, b) ? "Anagramy" : "Nie");
+
+Suma silni cyfr liczby
+int n = 145;
+int suma = 0;
+
+while (n > 0) {
+    int cyfra = n % 10;
+    int silnia = 1;
+    for (int i = 2; i <= cyfra; i++) silnia *= i;
+    suma += silnia;
+    n /= 10;
+}
+
+System.out.println("Suma silni cyfr = " + suma);
+
+Sprawdzenie liczby pierwszej
+
+
+int n = 17;
+boolean pierwsza = n >= 2;
+for (int i = 2; i * i <= n; i++) {
+    if (n % i == 0) pierwsza = false;
+}
+System.out.println(pierwsza ? "Pierwsza" : "Złożona");
+
+
+Generator losowego hasła (20 znaków)
+import java.security.SecureRandom;
+
+String male = "abcdefghijklmnopqrstuvwxyz";
+String duze = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+String cyfry = "0123456789";
+String spec = "!@#$%^&*()-_=+[]{}<>?";
+String wszystkie = male + duze + cyfry + spec;
+
+SecureRandom rand = new SecureRandom();
+String haslo = "";
+
+for (int i = 0; i < 20; i++)
+    haslo += wszystkie.charAt(rand.nextInt(wszystkie.length()));
+
+System.out.println("Hasło: " + haslo);
